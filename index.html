@@ -449,7 +449,7 @@ function U(r,id,n,ref,ic,role,dmg,spa,rng,cost,max,aoe,x){UNITS.push(Object.assi
    type: Grounded (cannot hit Flying enemies) | Aerial (can hit Flying, lower DMG) | Hybrid (hits both, strongest) | Support / Farm (no damage)
    The type is a unit descriptor (shown under the name and rarity), not a passive.
    lv: [{d:DMG, s:SPA}, ...] one entry per level.  up: [cost of U1, U2, ...].  Cost / Max placed come from the U(...) line. */
-U('Rare','Ichigo','Strawberry','Ichigo Kurosaki','🍓','dps',50,3,110,100,5,{r:0,n:1},{type:'Grounded',lv:[{d:50,s:3},{d:80,s:2.8},{d:120,s:2.5},{d:160,s:2.2}],up:[100,110,120],leak:{id:'uryu',dmg:.2},
+U('Rare','Ichigo','Strawberry','Ichigo Kurosaki','🍓','dps',50,3,110,100,5,{r:0,n:1},{type:'Grounded',lv:[{d:50,s:3},{d:80,s:2.8},{d:120,s:2.5},{d:160,s:2.2}],up:[100,110,120],leak:{ids:['Uryu','Uryu2'],dmg:.2},
   p:'Reishi Leak: if Ametatsu is in range, he deals +20% DMG.'});
 U('Rare','Uryu','Ametatsu','Uryu Ishida','🏹','dps',30,4,170,120,4,{r:70,n:3},{type:'Aerial',lv:[{d:30,s:4},{d:50,s:3.5},{d:80,s:3},{d:110,s:2.6}],up:[130,140,150],p:''});
 U('Epic','Rukia','Rukiruki','Rukia Kuchiki','❄️','support',0,3,140,300,1,{r:0,n:1},{type:'Support',noAtk:true,up:[150,200,300],hollow:{spa:[.05,.075,.10,.125],dmg:[.05,.10,.15,.20]},
@@ -1626,7 +1626,7 @@ const UPDATE_LOG=[
   {h:'*NEW* Units',items:['Compassionate Shinigami [Legendary]','Dogshit Shinigami [Legendary]','Sakura Shinigami [Mythic]','Kenny [Mythic]','Insane Shinigami [Secret]']},
   {h:'*NEW* Evolutions',items:['Strawberry (Masked) [Legendary]','Ametatsu (Ungloved) [Legendary]']},
   {h:'*NEW* Enemies',items:['Flying 🪽 enemies join the Soul Society raid from wave 11 (1-5 per wave). Only Aerial and Hybrid units can hit them.']},
-  {h:'Codes!',items:['Release','UPD1','SoulReaper','KevinSucks']},
+  {h:'Codes!',items:['Release','UPD1','SoulReaper','KevinSucks','Bugfix1']},
   {h:'NEXT UPD...?',items:['🍀 The leaves of a clover are said to each contain 1 thing.']},
   ]},
  {v:'Update 0',sub:'Release!',sections:[
@@ -1690,7 +1690,8 @@ const CODES={   // key must be UPPERCASE. Add new codes here. Each code can only
   RELEASE:{gems:10000,items:{syscrystal:50},msg:'10k 💎 Gems and 50 🔮 System Crystals'},
   UPD1:{gold:1000,items:{syscrystal:10},msg:'1,000 🪙 Gold and 10 🔮 System Crystals'},
   KEVINSUCKS:{gold:1000,items:{syscrystal:25},msg:'1,000 🪙 Gold and 25 🔮 System Crystals'},
-  SOULREAPER:{gems:2000,msg:'2000 💎 Gems'}
+  SOULREAPER:{gems:2000,msg:'2000 💎 Gems'},
+  BUGFIX1:{items:{scrystal:5},msg:'Uryu and Ichigo are fixed now! 5 🌟 Star Crystals!'
 };
 function redeemCode(raw){
   const k=String(raw||'').trim().toUpperCase();
